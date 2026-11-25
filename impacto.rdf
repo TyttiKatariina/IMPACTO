@@ -41,7 +41,7 @@
     <terms:source xml:lang="en">EU AI Act (Regulation EU 2024/1689)</terms:source>
     <terms:publisher>ADAPT Centre, Dublin City University</terms:publisher>
     <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">YYYY-MM-DD</terms:created>
-    <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-15</terms:modified>
+    <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-25</terms:modified>
     <vann:preferredNamespacePrefix>impacto</vann:preferredNamespacePrefix>
     <vann:preferredNamespaceUri>https://tyttikatariina.github.io/IMPACTO/#</vann:preferredNamespaceUri>
 </owl:Ontology>
@@ -50,6 +50,10 @@
     ///////////////////////////////////////////////////////////////////////////////////////
     //
     // DPIA Concepts
+    //
+    // The systematic description of the envisaged processing operations (GDPR Art. 35(7)(a))
+    // is not a new concept: the processing activities involved are listed and associated
+    // with the DPIA using dpv:hasContext.
     //
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
@@ -95,35 +99,6 @@
         <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIAProcess"/>
         <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
         <skos:note xml:lang="en">Source: GDPR Art. 35(5); Member State DPA Not-Required Lists (AT, CZ, FR, HR, IT, LV, NL, ES)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIANotRequired -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-gdpr-DPIANotRequired">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">DPIA Not Required</skos:prefLabel>
-        <skos:notation>eu-gdpr-DPIANotRequired</skos:notation>
-        <skos:definition xml:lang="en">Status indicating that a DPIA is not required for the processing, for example because it is not likely to result in a high risk or because it appears on a supervisory authority list under GDPR Article 35(5).</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv/legal/eu/gdpr#DPIANecessityStatus"/>
-        <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(5)</skos:note>
-        <skos:editorialNote xml:lang="en">eu-gdpr:DPIANotRequired already exists in the DPV GDPR extension and is also listed under reused concepts. Confirm whether this entry is a refinement or should be removed.</skos:editorialNote>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-ProcessingDescription -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProcessingDescription">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Processing Description</skos:prefLabel>
-        <skos:notation>dpv-ProcessingDescription</skos:notation>
-        <skos:definition xml:lang="en">A systematic description of the envisaged processing operations and the purposes of the processing, including, where applicable, the legitimate interest pursued by the controller, as part of a DPIA.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Context"/>
-        <skos:note xml:lang="en">Proposed for: DPV (dpv)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(7)(a)</skos:note>
     </skos:Concept>
 
 
@@ -242,24 +217,10 @@
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
-    // Processing Context and Purpose Concepts
+    // Purpose and Affected Entity Concepts
     //
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#dpv-ProcessingContextEvaluation -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#dpv-ProcessingContextEvaluation">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Processing Context Evaluation</skos:prefLabel>
-        <skos:notation>dpv-ProcessingContextEvaluation</skos:notation>
-        <skos:definition xml:lang="en">A processing context in which personal data is used to evaluate personal aspects relating to natural persons, such as in systematic and extensive evaluation.</skos:definition>
-        <skos:broader rdf:resource="https://w3id.org/dpv#ProcessingContext"/>
-        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
-        <skos:note xml:lang="en">Source: GDPR Art. 35(3)(a)</skos:note>
-    </skos:Concept>
 
 
 
@@ -614,48 +575,6 @@
 
 
 
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-HighRiskAISystem -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-HighRiskAISystem">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">High Risk AI System</skos:prefLabel>
-        <skos:notation>eu-aiact-HighRiskAISystem</skos:notation>
-        <skos:definition xml:lang="en">A determination that the AI system is a high-risk AI system referred to in AI Act Article 6(2), bringing its deployment within the scope of Article 27.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityDetermination"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 6(2), Art. 27(1)</skos:note>
-        <skos:editorialNote xml:lang="en">Name collides with the existing eu-aiact:HighRiskAISystem, which is listed under reused concepts. A distinct name (for example HighRiskAISystemDetermination) would avoid the clash when proposed to eu-aiact.</skos:editorialNote>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-NotHighRiskAISystem -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-NotHighRiskAISystem">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Not High Risk AI System</skos:prefLabel>
-        <skos:notation>eu-aiact-NotHighRiskAISystem</skos:notation>
-        <skos:definition xml:lang="en">A determination that the AI system is not a high-risk AI system, so that the FRIA obligation under Article 27 does not apply.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityDetermination"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-    </skos:Concept>
-
-
-
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PotentiallyHighRiskAISystem -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-PotentiallyHighRiskAISystem">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Potentially High Risk AI System</skos:prefLabel>
-        <skos:notation>eu-aiact-PotentiallyHighRiskAISystem</skos:notation>
-        <skos:definition xml:lang="en">A determination that the AI system may be a high-risk AI system, pending further assessment, for example of whether the derogation in Article 6(3) applies.</skos:definition>
-        <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANecessityDetermination"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 6(3)</skos:note>
-    </skos:Concept>
-
-
-
     <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExemptions -->
 
     <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIAExemptions">
@@ -909,7 +828,6 @@
         <skos:broader rdf:resource="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-FRIANotification"/>
         <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
         <skos:note xml:lang="en">Source: AI Act Art. 27(3)</skos:note>
-        <skos:editorialNote xml:lang="en">Appears to overlap with eu-aiact:FRIANotificationSent.</skos:editorialNote>
     </skos:Concept>
 
 
@@ -1022,22 +940,6 @@
 
 
 
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-IntendedUse -->
-
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-IntendedUse">
-        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Intended Use</skos:prefLabel>
-        <skos:notation>eu-aiact-IntendedUse</skos:notation>
-        <skos:definition xml:lang="en">The contextual application of an AI system's intended purpose in a specific deployment scenario. Distinct from eu-aiact:IntendedPurpose in that the same AI system with one intended purpose may have multiple intended uses, varying by input/output data, human subjects involved, or hardware and software used.</skos:definition>
-        <skos:scopeNote xml:lang="en">Distinct from eu-aiact:IntendedPurpose: while an AI system has a single intended purpose, it may have multiple intended uses depending on deployment context.</skos:scopeNote>
-        <skos:broader rdf:resource="https://w3id.org/dpv#Technology"/>
-        <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
-        <skos:note xml:lang="en">Source: AI Act Art. 27(1)(b)</skos:note>
-        <skos:editorialNote xml:lang="en">Parent changed from tech:IntendedUse (previous index) to dpv:Technology.</skos:editorialNote>
-    </skos:Concept>
-
-
-
     <!-- https://tyttikatariina.github.io/IMPACTO/#ai-AISubject -->
 
     <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#ai-AISubject">
@@ -1080,13 +982,13 @@
 
 
 
-    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintMeasures -->
+    <!-- https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintMechanism -->
 
-    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintMeasures">
+    <skos:Concept rdf:about="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ComplaintMechanism">
         <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
-        <skos:prefLabel xml:lang="en">Complaint Measures</skos:prefLabel>
-        <skos:notation>eu-aiact-ComplaintMeasures</skos:notation>
-        <skos:definition xml:lang="en">Complaint mechanisms to be used by the deployer in the case of the materialisation of risks to fundamental rights.</skos:definition>
+        <skos:prefLabel xml:lang="en">Complaint Mechanism</skos:prefLabel>
+        <skos:notation>eu-aiact-ComplaintMechanism</skos:notation>
+        <skos:definition xml:lang="en">A complaint mechanism to be used by the deployer in the case of the materialisation of risks to fundamental rights.</skos:definition>
         <skos:broader rdf:resource="https://w3id.org/dpv#AIGovernance"/>
         <skos:note xml:lang="en">Proposed for: DPV EU AI Act extension (eu-aiact)</skos:note>
         <skos:note xml:lang="en">Source: AI Act Art. 27(1)(f)</skos:note>
