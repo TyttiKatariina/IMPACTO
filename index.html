@@ -153,11 +153,6 @@
       <p>All new concepts are currently published in the IMPACTO namespace. The prefix in each term names the module to which
         the concept will be proposed: for example, <code>impacto:eu-aiact-FRIANecessityStatus</code> is intended to become
         <code>eu-aiact:FRIANecessityStatus</code>. The <i>Proposed for</i> row of each concept states the target module.</p>
-      <table class="legend">
-        <tbody>
-          <tr class="review"><td style="width:20%">Blue row</td><td>Review note: an open question to resolve before proposing the concept to DPV.</td></tr>
-        </tbody>
-      </table>
     </section>
 
     <section id="namespacedeclarations">
@@ -280,7 +275,7 @@
             <tr><td>Label</td><td>DPIA Review Status</td></tr>
             <tr><td>Definition</td><td>Status reflecting whether a review has been carried out by the controller, where necessary, to assess whether processing is performed in accordance with the DPIA, at least when there is a change in the risk represented by the processing operations. </td></tr>
             <tr><td>SubClassOf</td><td><a href="https://w3c-cg.github.io/dpv/2.3/dpv/modules/context#AuditStatus"><code>dpv:AuditStatus</code></a></td></tr>
-            <tr><td>Proposed for</td><td>DPV EU GDPR (<code>dpv</code>)</td></tr>
+            <tr><td>Proposed for</td><td>DPV GDPR extension (<code>eu-gdpr</code>)</td></tr>
             <tr><td>Source</td><td><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32016R0679">GDPR Art. 35(11)</a></td></tr>
           </tbody>
         </table>
@@ -485,7 +480,6 @@
             <tr><td>SubClassOf</td><td><a href="https://w3c-cg.github.io/dpv/2.3/legal/eu/aiact/#FRIA"><code>eu-aiact:FRIA</code></a></td></tr>
             <tr><td>Proposed for</td><td>DPV EU AI Act extension (<code>eu-aiact</code>)</td></tr>
             <tr><td>Source</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 27(1)</a></td></tr>
-            <tr class="review"><td>Review Note</td><td>Overlaps with eu-aiact:FRIANecessityAssessment, which has the same parent; confirm whether both are needed.</td></tr>
           </tbody>
         </table>
       </section>
@@ -606,8 +600,8 @@
         <table>
           <tbody>
             <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ReuseOfExistingFRIA</code></td></tr>
-            <tr><td>Term</td><td>eu-aiact-ExistingFRIA</td></tr>
-            <tr><td>Label</td><td>Existing FRIA</td></tr>
+            <tr><td>Term</td><td>eu-aiact-ReuseOfExistingFRIA</td></tr>
+            <tr><td>Label</td><td>Reuse of Existing FRIA</td></tr>
             <tr><td>Definition</td><td>A previously conducted FRIA, or an existing impact assessment carried out by the provider, on which a deployer may rely in similar cases. </td></tr>
             <tr><td>SubClassOf</td><td><a href="https://tyttikatariina.github.io/IMPACTO/#eu-aiact-ImpactAssessmentReuse"><code>impacto:eu-aiact-ImpactAssessmentReuse</code></a></td></tr>
             <tr><td>Proposed for</td><td>DPV EU AI Act extension (<code>eu-aiact</code>)</td></tr>
@@ -905,7 +899,6 @@
             <tr><td>Definition</td><td>A status associated with eu-aiact:FRIANotification (via dpv:hasStatus) that represents the state of the notification obligation and its fulfilment.</td></tr>
             <tr><td>SubClassOf</td><td><a href="#eu-aiact-FRIANotification"><code>impacto:eu-aiact-FRIANotification</code></a></td></tr>
             <tr><td>Proposed for</td><td>DPV EU AI Act extension (<code>eu-aiact</code>)</td></tr>
-            <tr class="review"><td>Review Note</td><td>The other status concepts in this index descend from dpv:AuditStatus; the source table gives eu-aiact:FRIANotification (a process) as the parent here.</td></tr>
           </tbody>
         </table>
       </section>
@@ -1224,19 +1217,19 @@
       </section>
     </section>
   </section>
-<section id="dpv-usesDocumentation">
+<section id="tech-usesDocumentation">
         <h4>uses documentation</h4>
         <table>
           <tbody>
-            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#usesDocumentation</code></td></tr>
-            <tr><td>Term</td><td>usesDocumentation</td></tr>
+            <tr><td style="width:20%">IRI</td><td><code>https://tyttikatariina.github.io/IMPACTO/#tech-usesDocumentation</code></td></tr>
+            <tr><td>Term</td><td>tech-usesDocumentation</td></tr>
             <tr><td>Label</td><td>uses documentation</td></tr>
             <tr><td>Definition</td><td>Indicates documentation used when carrying out an impact assessment, such as a previous DPIA from the provider or the AI Office FRIA template or tool. </td></tr>
             <tr><td>Type</td><td><code>rdf:Property</code></td></tr>
             <tr><td>SubClassOf</td><td><a href="https://w3id.org/dpv#hasContext"><code>dpv:hasContext</code></a></td></tr>
             <tr><td>Range</td><td><a href="https://w3id.org/dpv/tech#Documentation"><code>tech:Documentation</code></a></td></tr>
             <tr><td>Related</td><td><a href="https://w3id.org/dpv/tech#hasDocumentation"><code>tech:hasDocumentation</code></a></td></tr>
-            <tr><td>Proposed for</td><td>DPV core (<code>dpv</code>)</td></tr>
+            <tr><td>Proposed for</td><td>DPV Technology extension (<code>tech</code>)</td></tr>
             <tr><td>Source</td><td><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng">AI Act Art. 26(9)</a></td></tr>
           </tbody>
         </table>
