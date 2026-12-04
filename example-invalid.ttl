@@ -1,0 +1,97 @@
+@prefix ex:       <https://tyttikatariina.github.io/IMPACTO/examples#> .
+@prefix impacto:  <https://tyttikatariina.github.io/IMPACTO/#> .
+@prefix dpv:      <https://w3id.org/dpv#> .
+@prefix tech:     <https://w3id.org/dpv/tech#> .
+@prefix loc:      <https://w3id.org/dpv/loc#> .
+@prefix eu-gdpr:  <https://w3id.org/dpv/legal/eu/gdpr#> .
+@prefix eu-aiact: <https://w3id.org/dpv/legal/eu/aiact#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =====================================================================================
+# IMPACTO negative test data for shapes.ttl (Part B).
+# Each record breaks one or more requirements on purpose. Validated together with
+# impacto.ttl, the shapes must report 13 violations and 1 warning (plus any Part A results
+# for the ontology itself):
+#
+#   ex:P1               3 violations  CQ1, CQ2, CQ4
+#   ex:P2               1 violation   CQ3
+#   ex:P2-Necessity     3 violations  CQ1/CQ3 justification, CQ1/CQ3 status, CQ2 controller
+#   ex:P3-Necessity     1 warning     CQ2 data protection officer
+#   ex:P4               2 violations  CQ8/CQ9 Annex III point 2, CQ8 deployer category
+#   ex:P4-FRIANecessity 3 violations  CQ10 loc:EU, CQ8/CQ9 justification, CQ8 deployer
+#   ex:P5               1 violation   CQ8/CQ9 missing FRIA necessity assessment
+#
+#   pyshacl -s shapes.ttl -a impacto.ttl tests/example-invalid.ttl
+# =====================================================================================
+
+
+# P1: a DPIA required process whose impact assessment has no DPIA necessity assessment,
+#     and which has no data controller and no jurisdiction.
+ex:IA1 a dpv:ImpactAssessment ;
+    dpv:hasProcess ex:P1 .
+
+ex:P1 a impacto:eu-gdpr-DPIARequiredProcess ;
+    rdfs:label "Invalid: DPIA required process without necessity assessment, controller or jurisdiction"@en .
+
+
+# P2: a DPIA not required process whose necessity assessment has no status, no justification
+#     and no responsible controller.
+ex:IA2 a dpv:ImpactAssessment ;
+    dpv:hasProcess ex:P2 ;
+    dpv:hasAssessment ex:P2-Necessity .
+
+ex:P2 a impacto:eu-gdpr-DPIANotRequiredProcess ;
+    rdfs:label "Invalid: DPIA not required process whose necessity assessment has no status"@en ;
+    dpv:hasJurisdiction loc:IE .
+
+ex:P2-Necessity a eu-gdpr:DPIANecessityAssessment ;
+    rdfs:label "Invalid: DPIA necessity assessment without status, justification or responsible controller"@en .
+
+
+# P3: a complete DPIA necessity assessment, but the controller has no data protection officer.
+ex:P3-Controller a dpv:DataController ;
+    rdfs:label "Controller without a data protection officer"@en .
+
+ex:P3-Necessity a eu-gdpr:DPIANecessityAssessment ;
+    rdfs:label "Warning: DPIA necessity assessment whose controller has no DPO"@en ;
+    dpv:hasStatus eu-gdpr:DPIARequired ;
+    dpv:hasJustification eu-gdpr:C1 ;
+    dpv:hasResponsibleEntity ex:P3-Controller .
+
+
+# P4: a FRIA marked as required for a critical infrastructure system (Annex III point 2),
+#     deployed by a private organisation that is neither public law governed nor providing
+#     public services. The necessity assessment does not state loc:EU, gives no justification,
+#     and names a responsible entity that is not a deployer.
+ex:P4-Deployer a dpv:Organisation ;
+    rdfs:label "Private organisation (not a deployer category under Art. 27(1))"@en .
+
+ex:P4-System a eu-aiact:HighRiskAISystem-AnnexIII-2 ;
+    rdfs:label "Critical infrastructure AI system"@en ;
+    tech:hasDeployer ex:P4-Deployer .
+
+ex:IA4 a dpv:ImpactAssessment ;
+    dpv:hasProcess ex:P4 ;
+    dpv:hasAssessment ex:P4-FRIANecessity .
+
+ex:P4 a dpv:Process ;
+    rdfs:label "Invalid: FRIA marked required for an Annex III point 2 system"@en ;
+    dpv:isImplementedUsingTechnology ex:P4-System .
+
+ex:P4-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
+    rdfs:label "Invalid: FRIA necessity assessment without loc:EU, justification or deployer"@en ;
+    dpv:hasStatus impacto:eu-aiact-FRIARequired ;
+    dpv:hasJurisdiction loc:AT ;
+    dpv:hasResponsibleEntity ex:P4-Deployer .
+
+
+# P5: a process implemented using a high-risk AI system, with no FRIA necessity assessment.
+ex:P5-System a eu-aiact:HighRiskAISystem ;
+    rdfs:label "High-risk AI system"@en .
+
+ex:IA5 a dpv:ImpactAssessment ;
+    dpv:hasProcess ex:P5 .
+
+ex:P5 a dpv:Process ;
+    rdfs:label "Invalid: high-risk AI process without a FRIA necessity assessment"@en ;
+    dpv:isImplementedUsingTechnology ex:P5-System .
