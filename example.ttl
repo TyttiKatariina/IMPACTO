@@ -23,6 +23,12 @@
 # The processing is described with HAPT and DPV concepts. Justifications point to the conditions
 # in DPIARequiredConditions.ttl (e.g. eu-gdpr:C1, ie:C11) and in the HAPT Annex III conditions
 # (e.g. annex3:C1a). HAPT is a separate vocabulary: its terms are only referenced here.
+#
+# A DPIA requirement is recorded on the process (impacto:eu-gdpr-DPIARequiredProcess or
+# impacto:eu-gdpr-DPIANotRequiredProcess) and on the DPIA necessity assessment. A FRIA
+# requirement has no process class: it is recorded by the FRIA necessity assessment, its status
+# and the determinations given as context (eu-aiact:HighRiskAISystem, impacto:eu-aiact-NotExempt,
+# impacto:eu-aiact-Exempt).
 # =====================================================================================
 
 
@@ -83,7 +89,7 @@ ex:BiometricAI a eu-aiact:HighRiskAISystem-AnnexIII-1-a, eu-aiact:HighRiskAISyst
     ai:hasCapability ai:RemoteBiometricIdentification ;
     tech:hasDeployer ex:TransportAuthority .
 
-ex:EX2-Processing a impacto:eu-gdpr-DPIARequiredProcess, impacto:eu-aiact-FRIARequiredProcess ;
+ex:EX2-Processing a impacto:eu-gdpr-DPIARequiredProcess ;
     rdfs:label "Identifying people in recorded CCTV footage of public transport stations with an AI system"@en ;
     dpv:hasPurpose hapt:dpv-Identification ;
     dpv:hasPersonalData eu-gdpr:BiometricData ;
@@ -106,7 +112,7 @@ ex:EX2-DPIANecessity a eu-gdpr:DPIANecessityAssessment ;
 ex:EX2-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
     rdfs:label "Is a FRIA required for EX2?"@en ;
     dpv:hasStatus impacto:eu-aiact-FRIARequired ;
-    dpv:hasContext impacto:eu-aiact-HighRiskAISystem, impacto:eu-aiact-NotExempt ;
+    dpv:hasContext eu-aiact:HighRiskAISystem, impacto:eu-aiact-NotExempt ;
     dpv:hasJustification annex3:C1a ;
     dpv:hasResponsibleEntity ex:TransportAuthority ;
     dpv:hasJurisdiction loc:EU, loc:IE ;
@@ -130,7 +136,7 @@ ex:WaterSafetyAI a eu-aiact:HighRiskAISystem-AnnexIII-2, eu-aiact:HighRiskAISyst
     rdfs:label "AI safety component that controls pressure in the water network"@en ;
     tech:hasDeployer ex:WaterUtility .
 
-ex:EX3-Processing a impacto:eu-aiact-FRIANotRequiredProcess ;
+ex:EX3-Processing a dpv:Process ;
     rdfs:label "Controlling water network pressure with an AI safety component"@en ;
     dpv:hasPurpose hapt:eu-aiact-WaterSupplyManagement ;
     dpv:isImplementedUsingTechnology ex:WaterSafetyAI ;
@@ -140,8 +146,8 @@ ex:EX3-Processing a impacto:eu-aiact-FRIANotRequiredProcess ;
 ex:EX3-FRIANecessity a impacto:eu-aiact-FRIANecessityAssessment ;
     rdfs:label "Is a FRIA required for EX3?"@en ;
     dpv:hasStatus impacto:eu-aiact-FRIAExempt ;
-    dpv:hasContext impacto:eu-aiact-HighRiskAISystem, impacto:eu-aiact-Exempt ;
-    dpv:hasJustification annex3:C2a ;
+    dpv:hasContext eu-aiact:HighRiskAISystem, impacto:eu-aiact-Exempt ;
+    dpv:hasJustification annex3:C2 ;
     dpv:hasResponsibleEntity ex:WaterUtility ;
     dpv:hasJurisdiction loc:EU, loc:AT ;
     rdfs:comment "Art. 27(1) excludes high-risk AI systems intended to be used in the area listed in Annex III point 2."@en .
