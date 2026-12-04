@@ -1,0 +1,276 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix dpv:      <https://w3id.org/dpv#> .
+@prefix eu-gdpr:  <https://w3id.org/dpv/legal/eu/gdpr#> .
+@prefix eu-aiact: <https://w3id.org/dpv/legal/eu/aiact#> .
+@prefix tech:     <https://w3id.org/dpv/tech#> .
+@prefix loc:      <https://w3id.org/dpv/loc#> .
+@prefix impacto:  <https://tyttikatariina.github.io/IMPACTO/#> .
+@prefix shapes:   <https://tyttikatariina.github.io/IMPACTO/shapes#> .
+
+# =====================================================================================
+# IMPACTO SHACL shapes
+#   Part A  checks the ontology (impacto.rdf)
+#   Part B  checks records of DPIA and FRIA requirements (e.g. example.ttl)
+# Each message names the competency question and the article that was not met.
+# =====================================================================================
+
+shapes: a owl:Ontology ;
+    rdfs:label "IMPACTO SHACL shapes"@en ;
+    sh:declare
+        [ sh:prefix "rdf" ;      sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+        [ sh:prefix "rdfs" ;     sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ] ,
+        [ sh:prefix "owl" ;      sh:namespace "http://www.w3.org/2002/07/owl#"^^xsd:anyURI ] ,
+        [ sh:prefix "skos" ;     sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+        [ sh:prefix "dpv" ;      sh:namespace "https://w3id.org/dpv#"^^xsd:anyURI ] ,
+        [ sh:prefix "eu-gdpr" ;  sh:namespace "https://w3id.org/dpv/legal/eu/gdpr#"^^xsd:anyURI ] ,
+        [ sh:prefix "eu-aiact" ; sh:namespace "https://w3id.org/dpv/legal/eu/aiact#"^^xsd:anyURI ] ,
+        [ sh:prefix "tech" ;     sh:namespace "https://w3id.org/dpv/tech#"^^xsd:anyURI ] ,
+        [ sh:prefix "loc" ;      sh:namespace "https://w3id.org/dpv/loc#"^^xsd:anyURI ] ,
+        [ sh:prefix "impacto" ;  sh:namespace "https://tyttikatariina.github.io/IMPACTO/#"^^xsd:anyURI ] .
+
+
+# -------------------------------------------------------------------------------------
+# Part A: the ontology
+# -------------------------------------------------------------------------------------
+
+shapes:IMPACTOTermShape a sh:NodeShape ;
+    rdfs:label "IMPACTO term documentation"@en ;
+    sh:targetSubjectsOf skos:prefLabel, skos:definition, skos:broader, rdfs:subPropertyOf ;
+    sh:sparql [
+        sh:message "NFR3: an IMPACTO term must have an English label (skos:prefLabel)." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this ?p ?o .
+                FILTER(STRSTARTS(STR($this), "https://tyttikatariina.github.io/IMPACTO/#"))
+                FILTER NOT EXISTS { $this a owl:Ontology }
+                FILTER NOT EXISTS { $this skos:prefLabel ?label . FILTER(LANGMATCHES(LANG(?label), "en")) }
+            }"""
+    ] , [
+        sh:message "NFR3: an IMPACTO term must have a definition (skos:definition)." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this ?p ?o .
+                FILTER(STRSTARTS(STR($this), "https://tyttikatariina.github.io/IMPACTO/#"))
+                FILTER NOT EXISTS { $this a owl:Ontology }
+                FILTER NOT EXISTS { $this skos:definition ?definition }
+            }"""
+    ] , [
+        sh:message "NFR1: an IMPACTO term must be placed under a DPV concept or property (skos:broader or rdfs:subPropertyOf, directly or through another IMPACTO term)." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this ?p ?o .
+                FILTER(STRSTARTS(STR($this), "https://tyttikatariina.github.io/IMPACTO/#"))
+                FILTER NOT EXISTS { $this a owl:Ontology }
+                FILTER NOT EXISTS {
+                    $this (skos:broader|rdfs:subPropertyOf)+ ?parent .
+                    FILTER(STRSTARTS(STR(?parent), "https://w3id.org/dpv"))
+                }
+            }"""
+    ] .
+
+shapes:IMPACTOTermProposalShape a sh:NodeShape ;
+    rdfs:label "IMPACTO term proposal note"@en ;
+    sh:targetSubjectsOf skos:prefLabel, skos:definition, skos:broader, rdfs:subPropertyOf ;
+    sh:sparql [
+        sh:message "NFR1: an IMPACTO term must record the DPV module it is proposed for (skos:editorialNote)." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this ?p ?o .
+                FILTER(STRSTARTS(STR($this), "https://tyttikatariina.github.io/IMPACTO/#"))
+                FILTER NOT EXISTS { $this a owl:Ontology }
+                FILTER NOT EXISTS { $this skos:editorialNote ?note }
+            }"""
+    ] .
+
+
+# -------------------------------------------------------------------------------------
+# Part B: records of DPIA requirements (GDPR)
+# -------------------------------------------------------------------------------------
+
+shapes:DPIARequiredProcessShape a sh:NodeShape ;
+    rdfs:label "CQ1 DPIA required process"@en ;
+    sh:targetClass impacto:eu-gdpr-DPIARequiredProcess ;
+    sh:sparql [
+        sh:message "CQ1: the impact assessment of this process must contain a DPIA necessity assessment with status eu-gdpr:DPIARequired." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                ?ia dpv:hasProcess $this .
+                FILTER NOT EXISTS {
+                    ?ia dpv:hasAssessment ?necessity .
+                    ?necessity a eu-gdpr:DPIANecessityAssessment ;
+                               dpv:hasStatus eu-gdpr:DPIARequired .
+                }
+            }"""
+    ] , [
+        sh:message "CQ2: a process that requires a DPIA must have a data controller." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                ?ia dpv:hasProcess $this .
+                FILTER NOT EXISTS { $this dpv:hasDataController ?controller }
+            }"""
+    ] , [
+        sh:message "CQ4: a process that requires a DPIA must state its jurisdiction." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                ?ia dpv:hasProcess $this .
+                FILTER NOT EXISTS { $this dpv:hasJurisdiction ?jurisdiction }
+            }"""
+    ] .
+
+shapes:DPIANotRequiredProcessShape a sh:NodeShape ;
+    rdfs:label "CQ3 DPIA not required process"@en ;
+    sh:targetClass impacto:eu-gdpr-DPIANotRequiredProcess ;
+    sh:sparql [
+        sh:message "CQ3: the impact assessment of this process must contain a DPIA necessity assessment with status eu-gdpr:DPIANotRequired." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                ?ia dpv:hasProcess $this .
+                FILTER NOT EXISTS {
+                    ?ia dpv:hasAssessment ?necessity .
+                    ?necessity a eu-gdpr:DPIANecessityAssessment ;
+                               dpv:hasStatus eu-gdpr:DPIANotRequired .
+                }
+            }"""
+    ] .
+
+shapes:DPIANecessityAssessmentShape a sh:NodeShape ;
+    rdfs:label "CQ1-CQ3 DPIA necessity assessment"@en ;
+    sh:targetClass eu-gdpr:DPIANecessityAssessment ;
+    sh:property [
+        sh:path dpv:hasJustification ;
+        sh:minCount 1 ;
+        sh:message "CQ1/CQ3: the DPIA necessity assessment must give its justification (the GDPR provision, list condition or exemption)."
+    ] , [
+        sh:path dpv:hasStatus ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( eu-gdpr:DPIARequired eu-gdpr:DPIANotRequired ) ;
+        sh:message "CQ1/CQ3: the DPIA necessity assessment must have status eu-gdpr:DPIARequired or eu-gdpr:DPIANotRequired."
+    ] ;
+    sh:sparql [
+        sh:message "CQ2: the controller is responsible for the DPIA (Art. 35(1))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this ?p ?o .
+                FILTER NOT EXISTS {
+                    $this dpv:hasResponsibleEntity ?entity .
+                    ?entity a dpv:DataController .
+                }
+            }"""
+    ] .
+
+shapes:DPIAAdviceOfDPOShape a sh:NodeShape ;
+    rdfs:label "CQ2 Advice of the data protection officer"@en ;
+    sh:targetClass eu-gdpr:DPIANecessityAssessment ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "CQ2: the controller has no data protection officer; where one is designated, the controller must seek their advice (Art. 35(2))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this dpv:hasResponsibleEntity ?controller .
+                ?controller a dpv:DataController .
+                FILTER NOT EXISTS { ?controller dpv:hasDataProtectionOfficer ?dpo }
+            }"""
+    ] .
+
+
+# -------------------------------------------------------------------------------------
+# Part B: records of FRIA requirements (AI Act)
+# -------------------------------------------------------------------------------------
+
+shapes:FRIARequiredProcessShape a sh:NodeShape ;
+    rdfs:label "CQ8 process implemented using a high-risk AI system whose FRIA necessity status is FRIA Required"@en ;
+    sh:targetObjectsOf dpv:hasProcess ;
+    sh:sparql [
+        sh:message "CQ8/CQ9: Art. 27(1) excludes high-risk AI systems in the area of Annex III point 2 (critical infrastructure); the FRIA necessity status of this process should be impacto:eu-aiact-FRIAExempt." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                ?ia dpv:hasProcess $this ;
+                    dpv:hasAssessment ?necessity .
+                ?necessity a impacto:eu-aiact-FRIANecessityAssessment ;
+                           dpv:hasStatus impacto:eu-aiact-FRIARequired .
+                $this dpv:isImplementedUsingTechnology ?system .
+                ?system (rdf:type|skos:broader) eu-aiact:HighRiskAISystem-AnnexIII-2 .
+            }"""
+    ] , [
+        sh:message "CQ8: the deployer must be a body governed by public law or a private entity providing public services, or the system must be referred to in Annex III point 5(b) or 5(c)." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                ?ia dpv:hasProcess $this ;
+                    dpv:hasAssessment ?necessity .
+                ?necessity a impacto:eu-aiact-FRIANecessityAssessment ;
+                           dpv:hasStatus impacto:eu-aiact-FRIARequired .
+                $this dpv:isImplementedUsingTechnology ?system .
+                ?system (rdf:type|skos:broader) ?systemType ;
+                        tech:hasDeployer ?deployer .
+                FILTER(STRSTARTS(STR(?systemType), "https://w3id.org/dpv/legal/eu/aiact#HighRiskAISystem"))
+                FILTER NOT EXISTS { ?deployer a impacto:eu-aiact-PublicLawGovernedDeployer }
+                FILTER NOT EXISTS { ?deployer a impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer }
+                FILTER NOT EXISTS { ?system (rdf:type|skos:broader) eu-aiact:HighRiskAISystem-AnnexIII-5-b }
+                FILTER NOT EXISTS { ?system (rdf:type|skos:broader) eu-aiact:HighRiskAISystem-AnnexIII-5-c }
+            }"""
+    ] .
+
+shapes:FRIANotRequiredProcessShape a sh:NodeShape ;
+    rdfs:label "CQ8/CQ9 process implemented using a high-risk AI system has a FRIA necessity assessment"@en ;
+    sh:targetObjectsOf dpv:hasProcess ;
+    sh:sparql [
+        sh:message "CQ8/CQ9: this process is implemented using a high-risk AI system, so its impact assessment must contain a FRIA necessity assessment with status impacto:eu-aiact-FRIARequired, impacto:eu-aiact-FRIANotRequired or impacto:eu-aiact-FRIAExempt." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                ?ia dpv:hasProcess $this .
+                $this dpv:isImplementedUsingTechnology ?system .
+                ?system (rdf:type|skos:broader) ?systemType .
+                FILTER(STRSTARTS(STR(?systemType), "https://w3id.org/dpv/legal/eu/aiact#HighRiskAISystem"))
+                FILTER NOT EXISTS {
+                    ?ia dpv:hasAssessment ?necessity .
+                    ?necessity a impacto:eu-aiact-FRIANecessityAssessment ;
+                               dpv:hasStatus ?status .
+                    FILTER(?status IN (impacto:eu-aiact-FRIARequired, impacto:eu-aiact-FRIANotRequired, impacto:eu-aiact-FRIAExempt))
+                }
+            }"""
+    ] .
+
+shapes:FRIANecessityAssessmentShape a sh:NodeShape ;
+    rdfs:label "CQ8-CQ10 FRIA necessity assessment"@en ;
+    sh:targetClass impacto:eu-aiact-FRIANecessityAssessment ;
+    sh:property [
+        sh:path dpv:hasJurisdiction ;
+        sh:hasValue loc:EU ;
+        sh:message "CQ10: the FRIA requirement applies in the EU; the necessity assessment must state loc:EU."
+    ] , [
+        sh:path dpv:hasJustification ;
+        sh:minCount 1 ;
+        sh:message "CQ8/CQ9: the FRIA necessity assessment must give its justification (e.g. the Annex III point)."
+    ] ;
+    sh:sparql [
+        sh:message "CQ8: the deployer is responsible for the FRIA (Art. 27(1))." ;
+        sh:prefixes shapes: ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this ?p ?o .
+                FILTER NOT EXISTS {
+                    $this dpv:hasResponsibleEntity ?entity .
+                    ?entity a ?entityType .
+                    VALUES ?entityType { eu-aiact:AIDeployer impacto:eu-aiact-PublicLawGovernedDeployer impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer }
+                }
+            }"""
+    ] .
