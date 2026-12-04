@@ -80,14 +80,14 @@ shapes:IMPACTOTermProposalShape a sh:NodeShape ;
     rdfs:label "IMPACTO term proposal note"@en ;
     sh:targetSubjectsOf skos:prefLabel, skos:definition, skos:broader, rdfs:subPropertyOf ;
     sh:sparql [
-        sh:message "NFR1: an IMPACTO term must record the DPV module it is proposed for (skos:editorialNote)." ;
+        sh:message "NFR1: an IMPACTO term must record the DPV module it is proposed for (skos:note \"Proposed for: ...\")." ;
         sh:prefixes shapes: ;
         sh:select """
             SELECT DISTINCT $this WHERE {
                 $this ?p ?o .
                 FILTER(STRSTARTS(STR($this), "https://tyttikatariina.github.io/IMPACTO/#"))
                 FILTER NOT EXISTS { $this a owl:Ontology }
-                FILTER NOT EXISTS { $this skos:editorialNote ?note }
+                FILTER NOT EXISTS { $this skos:note ?note . FILTER(STRSTARTS(STR(?note), "Proposed for:")) }
             }"""
     ] .
 
@@ -270,7 +270,7 @@ shapes:FRIANecessityAssessmentShape a sh:NodeShape ;
                 FILTER NOT EXISTS {
                     $this dpv:hasResponsibleEntity ?entity .
                     ?entity a ?entityType .
-                    VALUES ?entityType { eu-aiact:AIDeployer impacto:eu-aiact-PublicLawGovernedDeployer impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer }
+                    FILTER(?entityType IN (eu-aiact:AIDeployer, impacto:eu-aiact-PublicLawGovernedDeployer, impacto:eu-aiact-PublicServiceProvidingPrivateEntityDeployer))
                 }
             }"""
     ] .
