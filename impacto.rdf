@@ -41,7 +41,7 @@
     <terms:source xml:lang="en">EU AI Act (Regulation EU 2024/1689)</terms:source>
     <terms:publisher>ADAPT Centre, Dublin City University</terms:publisher>
     <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">YYYY-MM-DD</terms:created>
-    <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-25</terms:modified>
+    <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-04</terms:modified>
     <vann:preferredNamespacePrefix>impacto</vann:preferredNamespacePrefix>
     <vann:preferredNamespaceUri>https://tyttikatariina.github.io/IMPACTO/#</vann:preferredNamespaceUri>
 </owl:Ontology>
@@ -1121,5 +1121,22 @@
         <skos:broader rdf:resource="https://w3id.org/dpv#hasContext"/>
         <skos:note xml:lang="en">Proposed for: DPV GDPR extension (eu-gdpr)</skos:note>
         <skos:note xml:lang="en">Source: GDPR Art. 35(11)</skos:note>
+    </rdf:Property>
+
+
+
+    <!-- https://tyttikatariina.github.io/IMPACTO/#usesDocumentation -->
+
+    <rdf:Property rdf:about="https://tyttikatariina.github.io/IMPACTO/#usesDocumentation">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <skos:inScheme rdf:resource="https://tyttikatariina.github.io/IMPACTO/"/>
+        <skos:prefLabel xml:lang="en">uses documentation</skos:prefLabel>
+        <skos:notation>usesDocumentation</skos:notation>
+        <skos:definition xml:lang="en">Indicates documentation used when carrying out an impact assessment, such as a previous DPIA from the provider or the AI Office FRIA template or tool.</skos:definition>
+        <skos:broader rdf:resource="https://w3id.org/dpv#hasContext"/>
+        <skos:related rdf:resource="https://w3id.org/dpv/tech#hasDocumentation"/>
+        <skos:note xml:lang="en">Range: https://w3id.org/dpv/tech#Documentation</skos:note>
+        <skos:note xml:lang="en">Proposed for: DPV core (dpv)</skos:note>
+        <skos:note xml:lang="en">Source: AI Act Art. 26(9)</skos:note>
     </rdf:Property>
 </rdf:RDF>
