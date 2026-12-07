@@ -17,7 +17,6 @@
 # =====================================================================================
 # IMPACTO concepts proposed to DPV
 #
-# Generated from the term tables in index.html (https://tyttikatariina.github.io/IMPACTO/),
 # 72 terms: 69 concepts and 3 properties.
 # Each term records the fields DPV asks for when a new concept is proposed:
 #
@@ -28,10 +27,6 @@
 #   Source       dct:source          [ a schema:WebPage ; schema:name "reference" ; schema:url <url> ]
 #   Usage note   skos:scopeNote      considerations when using the term (scope, caution)
 #
-# Ranges are given with dcam:rangeIncludes, related DPV terms with skos:related, and every term
-# has sw:term_status "proposed", as in DPV. Where the parent is another proposed term, a comment
-# names the nearest existing DPV ancestor. Fields left empty in the index are omitted.
-# =====================================================================================
 
 <https://tyttikatariina.github.io/IMPACTO/proposed-concepts> a skos:ConceptScheme ;
     dct:title "IMPACTO concepts proposed to DPV"@en ;
