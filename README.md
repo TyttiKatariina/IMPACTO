@@ -17,7 +17,7 @@ Prefix: `impacto`
 This ontology is created and maintained by:
 Tytti Rintamäki
 PhD Candidate
-School of ComputingDublin City University, Dublin, Ireland
+School of Computing, Dublin City University, Dublin, Ireland
 tytti.rintamaki2@mail.dcu.ie
 GitHub: tyttikatariina
 
