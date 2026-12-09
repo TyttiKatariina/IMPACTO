@@ -4,8 +4,13 @@ An ontology for impact assessments under the GDPR and the EU AI Act: Data
 Protection Impact Assessments (DPIA, GDPR Art. 35) and Fundamental Rights
 Impact Assessments (FRIA, AI Act Art. 27).
 
-Documentation: [https://tyttikatariina.github.io/IMPACTO/](https://tyttikatariina.github.io/IMPACTO/). 
+# IMPACTO ontology (w3id.org/impacto)
 
+- **Namespace:** https://w3id.org/impacto/
+- **Ontology documentation:** https://tyttikatariina.github.io/IMPACTO/
+- **Source repository:** https://github.com/TyttiKatariina/IMPACTO
+
+**Maintainer:** Tytti Rintamäki, ADAPT Centre, Dublin City University (tytti.rintamaki@adaptcentre.ie)
 Namespace: `https://tyttikatariina.github.io/IMPACTO/#`
 Prefix: `impacto`
 
