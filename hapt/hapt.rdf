@@ -28,7 +28,7 @@
         <skos:note xml:lang="en">Sources: GDPR (Regulation EU 2016/679) Art. 35(4) and 35(5) lists of Member State Data Protection Authorities; EU AI Act (Regulation EU 2024/1689) Annex III</skos:note>
     </skos:ConceptScheme>
 
-    <owl:Ontology rdf:about="https://tyttikatariina.github.io/HAPT/">
+    <owl:Ontology rdf:about="https://tyttikatariina.github.io/impacto/hapt/">
         <dct:title>HAPT</dct:title>
         <rdfs:label xml:lang="en">High-Risk AI and data Processing Terms</rdfs:label>
         <dct:creator>Tytti Rintamäki</dct:creator>
