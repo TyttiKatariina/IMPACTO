@@ -10,8 +10,7 @@ Impact Assessments (FRIA, AI Act Art. 27).
 - **Ontology documentation:** https://tyttikatariina.github.io/impacto/
 - **Source repository:** https://github.com/TyttiKatariina/impacto
 
-**Maintainer:** Tytti Rintamäki, ADAPT Centre, Dublin City University (tytti.rintamaki@adaptcentre.ie)
-Namespace: `https://tyttikatariina.github.io/impacto/#`
+**Maintainer:** Tytti Rintamäki, ADAPT Centre, Dublin City University (tytti.rintamaki2@mail.dcu.ie)
 Prefix: `impacto`
 
 **Contact:**
